@@ -261,6 +261,7 @@ void RARegulationClass::pilotage()
     {
       choixSortie  = 1;   // on bascule sur la 2ieme sortie
       sortieActive = 2;   // et mets à jour le numéro de la sortie active
+      tempo2       = 0;   // correctif : remet à zéro le compteur du thermostat à la bascule par température
     }
     // commande du gradateur2
     if ((temperatureEauChaude < routeur.temperatureRetourSortie1) && (choixSortie == 1) && (tempo2 == 0))
@@ -274,6 +275,7 @@ void RARegulationClass::pilotage()
   {
     choixSortie    = 0;
     sortieActive   = 1;
+    tempo2         = 0;   // correctif : idem quand les 2 sorties sont désactivées
   }
 #endif
 
